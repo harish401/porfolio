@@ -1,0 +1,69 @@
+---
+interface Props { variant: 'dashboard' | 'mobile' | 'system' | 'fishermen' | 'mentor-app' | 'mentor-web' | 'finishing' | 'artist' | 'yuverse'; title: string; }
+const { variant, title } = Astro.props;
+---
+<div class:list={['project-visual', `project-visual-${variant}`]} aria-label={`${title} interface illustration`} role="img">
+  {variant === 'dashboard' && (
+    <div class="mock-window dashboard-window">
+      <div class="mock-toolbar"><span></span><span></span><span></span><i>workspace / overview</i><b>•••</b></div>
+      <div class="mock-dashboard">
+        <aside class="mock-sidebar"><strong>◈</strong><span class="selected"></span><span></span><span></span><span></span><span></span></aside>
+        <div class="mock-content">
+          <div class="mock-welcome"><small>MONDAY, 9:41 AM</small><b>A clearer view of your work.</b></div>
+          <div class="mock-stats"><div><small>ACTIVE PROJECTS</small><strong>08</strong><i>↗ 12%</i></div><div><small>TEAM MOMENTUM</small><strong>94.8%</strong><i>↗ 4.2%</i></div><div><small>THIS WEEK</small><strong>24h</strong><i>on track</i></div></div>
+          <div class="mock-chart"><div class="chart-label"><b>Progress over time</b><small>LAST 30 DAYS⌄</small></div><div class="chart-lines"></div><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+    </div>
+  )}
+  {variant === 'mobile' && (
+    <div class="mock-phones">
+      <div class="mock-phone mock-phone-back"><div class="phone-notch"></div><small>YOUR LIBRARY</small><b>Made for the<br />long way home.</b><div class="album-art album-art-a">◌</div><div class="phone-player"><i></i><span></span><b>◀　Ⅱ　▶</b></div></div>
+      <div class="mock-phone mock-phone-front"><div class="phone-notch"></div><div class="phone-top"><b>Good evening</b><span>◉</span></div><div class="album-art album-art-b">✳</div><strong>New discoveries</strong><p>Made for the moments<br />between everything.</p><div class="phone-tabs">⌂　　 ◇　　 ♡　　 ◎</div></div>
+      <div class="music-orb"></div>
+    </div>
+  )}
+  {variant === 'system' && (
+    <div class="system-visual">
+      <div class="system-card system-card-a"><small>SHARED UI / 04</small><b>One language.<br />Everywhere.</b><span class="system-swatch swatch-a"></span><span class="system-swatch swatch-b"></span><span class="system-swatch swatch-c"></span></div>
+      <div class="system-card system-card-b"><div class="system-code"><i>export</i> const <b>interface</b> = {'{'}<br />&nbsp; <span>accessible</span>: true,<br />&nbsp; <span>reusable</span>: true,<br />&nbsp; <span>readyToShip</span>: true<br />{'}'};</div><div class="system-code-footer">BUILD PASSING <b>✓</b></div></div>
+      <div class="system-orbit orbit-a"></div><div class="system-orbit orbit-b"></div>
+    </div>
+  )}
+  {variant === 'fishermen' && (
+    <div class="project-scene scene-fishermen">
+      <div class="scene-sun"></div><div class="scene-water water-a"></div><div class="scene-water water-b"></div>
+      <div class="project-phone phone-fishermen"><div class="scene-notch"></div><div class="scene-status">9:41 <span>●●● ▰</span></div><div class="scene-appbar"><b>Fishermen</b><span>☰</span></div><small>GOOD MORNING, RAVI</small><strong>Your next catch<br />starts here.</strong><p>Plan a safe trip with your community.</p><div class="scene-weather"><small>TONIGHT'S CONDITIONS</small><b>Calm waters</b><span>Wind 8 km/h · Clear skies</span></div><div class="scene-tabbar">⌂　　 ◉　　 ♡　　 ◎</div></div>
+      <span class="scene-caption">COMMUNITY / ON THE WATER</span>
+    </div>
+  )}
+  {variant === 'mentor-app' && (
+    <div class="project-scene scene-mentor-app">
+      <div class="project-phone phone-mentor"><div class="scene-notch"></div><div class="scene-status">9:41 <span>●●● ▰</span></div><div class="mentor-app-head"><small>UNIQUE MENTORS</small><b>Your next step<br />starts here.</b><span>Learning for a career without borders.</span></div><div class="mentor-progress"><span>YOUR LEARNING PLAN</span><b>Licensing pathway <i>72%</i></b><div><i></i></div></div><div class="mentor-course"><i>✳</i><span><b>DHA exam preparation</b><small>Continue learning · 4 lessons</small></span><strong>›</strong></div><div class="scene-tabbar">⌂　　 ▤　　 ♡　　 ◎</div></div>
+      <span class="mentor-orbit mentor-orbit-a"></span><span class="mentor-orbit mentor-orbit-b"></span><span class="scene-caption">LEARN / PREPARE / GROW</span>
+    </div>
+  )}
+  {variant === 'mentor-web' && (
+    <div class="project-scene scene-mentor-web">
+      <div class="scene-browser"><span></span><span></span><span></span><small>uniquementors.com</small><b>↗</b></div>
+      <div class="mentor-web-page"><div class="mentor-web-nav"><b>unique<span>mentors</span></b><span>Courses　 Services　 About</span><i>Talk to a mentor ↗</i></div><small>YOUR GLOBAL HEALTHCARE JOURNEY</small><b class="mentor-web-title">A confident step<br />towards your future.</b><p>Expert guidance for licensing exams and careers abroad.</p><i class="mentor-web-button">Explore programs　↗</i><div class="mentor-web-cards"><span><b>01</b>Licensing exams</span><span><b>02</b>Career guidance</span><span><b>03</b>Study abroad</span></div></div>
+    </div>
+  )}
+  {variant === 'finishing' && (
+    <div class="project-scene scene-finishing">
+      <div class="scene-browser"><span></span><span></span><span></span><small>finishingschool.info</small><b>↗</b></div>
+      <div class="finishing-page"><div class="finishing-nav"><b>FS<span> / </span>FINISHING SCHOOL</b><span>Programs　 For schools　 About</span></div><div class="finishing-kicker">FIND YOUR NEXT DIRECTION</div><b class="finishing-title">Skills for the<br />world ahead.</b><p>Practical learning, clear pathways and confidence for what comes next.</p><div class="finishing-paths"><span><i>01</i><b>Career readiness</b><small>Explore your strengths ↗</small></span><span><i>02</i><b>Learning programs</b><small>Find your next step ↗</small></span></div></div>
+    </div>
+  )}
+  {variant === 'artist' && (
+    <div class="project-scene scene-artist">
+      <div class="artist-grain"></div><div class="artist-stage-light light-one"></div><div class="artist-stage-light light-two"></div><div class="artist-stage-floor"></div>
+      <div class="artist-top"><b>ARTIST<br />NATION<span>®</span></b><small>EVENTS / EXPERIENCES / INDIA</small></div><div class="artist-headline"><small>WE CREATE EXPERIENCES</small><b>More than<br />a moment.</b><span>BENGALURU　 •　 CHENNAI　 •　 KOCHI</span></div><div class="artist-stage-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="scene-caption">LIVE / BRAND / CULTURE</span>
+    </div>
+  )}
+  {variant === 'yuverse' && (
+    <div class="project-scene scene-yuverse">
+      <div class="yuverse-top"><b>YUVERSE<span> / AI THAT DELIVERS</span></b><small>LAST-MILE INTELLIGENCE</small></div><div class="yuverse-copy"><small>FROM MODELS TO OUTCOMES</small><b>AI, at the<br />customer edge.</b><span>Conversations · Documents · Decisions</span></div><div class="yuverse-network"><div class="network-ring ring-one"></div><div class="network-ring ring-two"></div><div class="network-core">AI</div><i class="network-node node-one">DATA</i><i class="network-node node-two">LLM</i><i class="network-node node-three">API</i><i class="network-node node-four">UX</i><span>INGEST</span><span>ROUTE</span><span>RESPOND</span></div><div class="yuverse-footer"><span>TEAM CONTRIBUTION / PRODUCT ENGINEERING</span><b>99.9% UPTIME</b></div>
+    </div>
+  )}
+</div>

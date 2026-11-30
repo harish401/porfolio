@@ -1,0 +1,23 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { experience, profile, skills } from '../data/portfolio';
+const base = import.meta.env.BASE_URL;
+---
+<SiteLayout title={`${profile.name} — Résumé`} description={`${profile.name} is a Senior Frontend Engineer with experience building web and mobile products, frontend systems, and cross-functional teams.`} noIndex={false}>
+  <main class="resume-page">
+    <div class="resume-toolbar"><a href={base} class="text-link">← Back to portfolio</a><button type="button" class="button button-primary" data-print>Print / Save PDF <span aria-hidden="true">↗</span></button></div>
+    <article class="resume-sheet">
+      <header class="resume-header">
+        <div><p class="eyebrow">FRONTEND ENGINEERING · PRODUCT DELIVERY</p><h1>Harish S</h1><p class="resume-role">Senior Frontend Engineer</p></div>
+        <div class="resume-contact"><a href={`mailto:${profile.email}`}>{profile.email}</a><span>{profile.location}</span><a href={base}>Portfolio ↗</a></div>
+      </header>
+      <section class="resume-section"><h2>Profile</h2><p>Frontend-focused software engineer experienced in building web applications, cross-platform mobile products, SaaS interfaces, and reusable frontend architecture. Enjoys translating complex requirements into scalable, maintainable, user-friendly digital experiences.</p></section>
+      <section class="resume-section"><h2>Experience</h2>
+        {experience.map((job) => <div class="resume-job"><div class="resume-job-heading"><b>{job.company}</b><span>{job.dates}</span></div><p class="resume-role">{job.role} · {job.place}</p><p>{job.summary}</p><ul>{job.details.map((detail) => <li>{detail}</li>)}</ul></div>)}
+      </section>
+      <section class="resume-section"><h2>Education</h2><div class="resume-job"><div class="resume-job-heading"><b>Bachelor of Engineering — Civil Engineering</b><span>2017 — 2021</span></div><p>St. Xavier’s Catholic College of Engineering · Nagercoil</p></div></section>
+      <section class="resume-section"><h2>Technology</h2><div class="resume-skill-groups">{skills.map((skill) => <p><b>{skill.label}:</b> {skill.tools.join(' · ')}</p>)}</div></section>
+      <footer class="resume-bottom"><span>HARISH S · SENIOR FRONTEND ENGINEER</span><span>Portfolio / Contact: {profile.email}</span></footer>
+    </article>
+  </main>
+</SiteLayout>

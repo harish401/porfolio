@@ -1,0 +1,21 @@
+---
+interface Props {
+  number: string;
+  eyebrow: string;
+  title: string;
+  description?: string;
+  dark?: boolean;
+  id?: string;
+}
+const { number, eyebrow, title, description, dark = true, id } = Astro.props;
+---
+<div class:list={['section-heading', dark ? 'section-heading-dark' : 'section-heading-light']} data-reveal>
+  <div class="section-heading-top">
+    <span class="section-index">{number}</span>
+    <span class="eyebrow">{eyebrow}</span>
+  </div>
+  <div class="section-heading-main">
+    <h2 id={id}>{title}</h2>
+    {description && <p>{description}</p>}
+  </div>
+</div>

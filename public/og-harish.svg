@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080a12"/><stop offset="1" stop-color="#111b34"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#566dff" stop-opacity=".46"/><stop offset="1" stop-color="#566dff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="text" x1="0" x2="1"><stop stop-color="#f4f7ff"/><stop offset="1" stop-color="#9fafff"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="920" cy="320" r="390" fill="url(#glow)"/>
+  <circle cx="980" cy="315" r="190" fill="none" stroke="#8b9aff" stroke-opacity=".22"/>
+  <circle cx="980" cy="315" r="140" fill="none" stroke="#8b9aff" stroke-opacity=".16"/>
+  <rect x="78" y="72" width="54" height="54" rx="18" fill="#111a31" stroke="#8e9cff" stroke-opacity=".5"/>
+  <text x="105" y="109" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#dce3ff">H.</text>
+  <text x="78" y="276" font-family="Arial,sans-serif" font-size="22" letter-spacing="5" fill="#91a3ff">SENIOR FRONTEND ENGINEER</text>
+  <text x="74" y="392" font-family="Arial,sans-serif" font-size="112" font-weight="700" letter-spacing="-7" fill="url(#text)">Harish S</text>
+  <text x="80" y="453" font-family="Arial,sans-serif" font-size="28" fill="#b8c1d8">Building thoughtful digital products, end to end.</text>
+  <text x="80" y="556" font-family="Arial,sans-serif" font-size="17" letter-spacing="3" fill="#7d8aa5">REACT · NEXT.JS · REACT NATIVE · PRODUCT DELIVERY</text>
+</svg>
