@@ -139,63 +139,24 @@ const base = import.meta.env.BASE_URL;
           <div class="skill-panels">
             {skills.map((skill, index) => (
               <div class:list={['skill-panel', `skill-panel-${skill.id}`]} role="tabpanel" id={`panel-${skill.id}`} aria-labelledby={`tab-${skill.id}`} data-skill-panel={skill.id} hidden={index !== 0}>
-                {skill.id === 'frontend' && (
-                  <div class="skill-art skill-art-frontend" aria-hidden="true">
-                    <div class="art-browser">
-                      <div class="art-browser-bar"><i></i><i></i><i></i><span></span><b></b></div>
-                      <div class="art-dashboard">
-                        <div class="art-sidebar"><i></i><i></i><i></i><i></i><i></i><b></b></div>
-                        <div class="art-main"><div class="art-topline"><i></i><b></b></div><div class="art-hero"><i></i><b></b><span></span></div><div class="art-cards"><i></i><i></i><i></i></div><div class="art-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-                      </div>
+                <div class="skill-panel-heading">
+                  <div>
+                    <span class="panel-eyebrow">{skill.eyebrow}</span>
+                    <h3>{skill.label}</h3>
+                    <p>{skill.description}</p>
+                  </div>
+                  <span class="skill-panel-count" aria-label={`${skill.logos.length} technology logos`}>{String(skill.logos.length).padStart(2, '0')}</span>
+                </div>
+                <div class="skill-logo-grid" aria-label={`${skill.label} technologies`}>
+                  {skill.logos.map((logo, logoIndex) => (
+                    <div class="skill-logo-card" style={`--logo-index: ${logoIndex}`}>
+                      <span class="skill-logo-mark"><img src={`${base}icons/technology/${logo.file}`} alt="" width="42" height="42" loading="lazy" decoding="async" /></span>
+                      <span class="skill-logo-name">{logo.name}</span>
+                      <span class="skill-logo-index">0{logoIndex + 1}</span>
                     </div>
-                    <div class="art-floating-tile art-tile-one"><i></i><b></b><span></span></div>
-                    <div class="art-floating-tile art-tile-two"><i></i><i></i><i></i><b></b></div>
-                  </div>
-                )}
-                {skill.id === 'mobile' && (
-                  <div class="skill-art skill-art-mobile" aria-hidden="true">
-                    <div class="mobile-art-phone mobile-art-phone-back"><i></i><b></b><span></span><span></span><span></span><small></small></div>
-                    <div class="mobile-art-phone mobile-art-phone-front"><i></i><b></b><span></span><span></span><span></span><span></span><small></small></div>
-                  </div>
-                )}
-                {skill.id === 'architecture' && (
-                  <div class="skill-art skill-art-architecture" aria-hidden="true">
-                    <div class="architecture-halo"></div><div class="architecture-grid"></div>
-                    <div class="architecture-stack">
-                      <div class="architecture-slab architecture-slab-bottom"><i></i><i></i><i></i><i></i><b></b></div>
-                      <div class="architecture-slab architecture-slab-middle"><i></i><i></i><i></i><i></i><b></b></div>
-                      <div class="architecture-slab architecture-slab-top"><span><i></i><i></i><i></i></span><b></b><div><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-                    </div>
-                    <div class="architecture-orbit architecture-orbit-a"></div><div class="architecture-orbit architecture-orbit-b"></div>
-                    <i class="architecture-node architecture-node-a"></i><i class="architecture-node architecture-node-b"></i><i class="architecture-node architecture-node-c"></i>
-                  </div>
-                )}
-                {skill.id === 'backend' && (
-                  <div class="skill-art skill-art-backend" aria-hidden="true">
-                    <svg class="backend-lines" viewBox="0 0 1000 600" preserveAspectRatio="none"><path d="M110 300H300L420 170H600L720 300H890M300 300L420 430H600L720 300M500 170V430M110 300L240 180M110 300L240 420M890 300L780 180M890 300L780 420" /><path class="backend-pulse" d="M110 300H300L420 170H600L720 300H890" /></svg>
-                    <div class="backend-core"><i></i><b></b><span></span><span></span><span></span></div>
-                    <div class="backend-node-art backend-node-a"><i></i><b></b><span></span><span></span></div><div class="backend-node-art backend-node-b"><i></i><b></b><span></span><span></span></div>
-                    <div class="backend-node-art backend-node-c"><i></i><b></b><span></span><span></span></div><div class="backend-node-art backend-node-d"><i></i><b></b><span></span><span></span></div>
-                    <div class="backend-node-art backend-node-e"><i></i><b></b><span></span><span></span></div><div class="backend-node-art backend-node-f"><i></i><b></b><span></span><span></span></div>
-                  </div>
-                )}
-                {skill.id === 'cloud' && (
-                  <div class="skill-art skill-art-cloud" aria-hidden="true">
-                    <div class="cloud-ai-grid"></div>
-                    <svg class="cloud-ai-map" viewBox="0 0 1000 600" fill="none" preserveAspectRatio="none">
-                      <path d="M150 160H350L440 270H560L650 160H850M150 440H350L440 330H560L650 440H850M250 300H400M600 300H750M500 90V240M500 360V510" />
-                      <path class="cloud-ai-pulse" d="M150 160H350L440 270H560L650 160H850M150 440H350L440 330H560L650 440H850" />
-                      <circle cx="150" cy="160" r="8" /><circle cx="850" cy="160" r="8" /><circle cx="150" cy="440" r="8" /><circle cx="850" cy="440" r="8" />
-                      <circle cx="250" cy="300" r="7" /><circle cx="750" cy="300" r="7" /><circle cx="500" cy="90" r="7" /><circle cx="500" cy="510" r="7" />
-                    </svg>
-                    <div class="cloud-ai-node cloud-ai-node-a"><i></i><b></b><span></span></div>
-                    <div class="cloud-ai-node cloud-ai-node-b"><i></i><b></b><span></span></div>
-                    <div class="cloud-ai-node cloud-ai-node-c"><i></i><b></b><span></span></div>
-                    <div class="cloud-ai-node cloud-ai-node-d"><i></i><b></b><span></span></div>
-                    <div class="cloud-ai-core"><span class="cloud-ai-core-glow"></span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 42h28a10 10 0 0 0 0-20h-2a14 14 0 0 0-27-2 11 11 0 0 0 1 22Z"/><path d="M22 32h20M25 38h14"/></svg><i></i></div>
-                    <div class="cloud-ai-ring cloud-ai-ring-a"></div><div class="cloud-ai-ring cloud-ai-ring-b"></div>
-                  </div>
-                )}
+                  ))}
+                </div>
+                <div class="skill-panel-footer"><span>SELECTED TECHNOLOGIES</span><span>{skill.logos.length} LOGOS <i aria-hidden="true"></i></span></div>
               </div>
             ))}
           </div>
