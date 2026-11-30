@@ -22,7 +22,7 @@ Deploy the generated `dist/` directory to any static host. The contact form prep
 
 ## GitHub Pages
 
-Pushing to `main` builds and deploys the site to [https://harish401.github.io/porfolio/](https://harish401.github.io/porfolio/) using the workflow in `.github/workflows/deploy.yml`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The workflow supplies the canonical site origin during its build.
+Pushing to `main` builds and deploys the site to [https://harish401.github.io/porfolio/](https://harish401.github.io/porfolio/) using the workflow in `.github/workflows/deploy.yml`. On its first run, the workflow enables GitHub Pages with **GitHub Actions** as the deployment source and supplies the canonical site origin during its build.
 
 ## Portfolio media
 
